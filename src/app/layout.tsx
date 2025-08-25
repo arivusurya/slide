@@ -11,6 +11,8 @@ import {
 } from "@clerk/nextjs";
 import { ThemeProvider } from "@/components/theme/Provider";
 import { Toaster } from "sonner";
+import ReactQueryProvider from "@/provider/ReactQueryProvider";
+import ReduxProvider from "@/provider/redux-prodvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -80,7 +82,9 @@ export default function RootLayout({
             defaultTheme="dark"
             disableTransitionOnChange
           >
-            {children}
+            <ReduxProvider>
+              <ReactQueryProvider>{children}</ReactQueryProvider>
+            </ReduxProvider>
             <Toaster />
           </ThemeProvider>
         </body>

@@ -103,3 +103,5 @@ export const INTERGRATIONS: INTEGRATIONSPROPS[] = [
     isAvailable: false,
   },
 ];
+
+export const IconColor = "#3352cc";
